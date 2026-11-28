@@ -990,20 +990,33 @@ def gallery_species_key(item):
             return key
     return "other"
 
+from gallery_shapes import load_shapes, shape_control
+
 def gallery_filter_html(items):
+    shapes = load_shapes()
+    shape_keys = []
+    has_cushion = False
     counts = {}
     cards = []
     for item in items:
         key = gallery_species_key(item)
         counts[key] = counts.get(key, 0) + 1
-        cards.append(render_gallery_card(item).replace('<figure class="rl-item">', f'<figure class="rl-item" data-species="{key}">', 1))
+        outline = shapes.get(item["slug"], {})
+        shape = outline.get("shape", "")
+        cushion = outline.get("cushion", False)
+        has_cushion |= cushion
+        shape_keys.append(shape)
+        cards.append(render_gallery_card(item).replace(
+            '<figure class="rl-item">',
+            f'<figure class="rl-item" data-species="{key}" data-shape="{shape}" data-cushion="{int(cushion)}">', 1,
+        ))
     labels = {key: label(STONE_LABELS, value[0], "ja") for key, value in GALLERY_SPECIES.items()}
     labels["other"] = "その他"
     options = ''.join(f'<option value="{key}">{name}（{counts[key]}）</option>' for key, name in labels.items() if counts.get(key))
     return f'''<div class="gallery-filter" hidden>
-<label for="gallery-species">石の種類で絞り込む</label>
-<select id="gallery-species"><option value="">すべての石（{len(items)}）</option>{options}</select>
-<p class="gallery-filter-count" role="status" aria-live="polite"></p>
+<div class="gallery-filter-field"><label for="gallery-species">石の種類で絞り込む</label>
+<select id="gallery-species"><option value="">すべての石（{len(items)}）</option>{options}</select></div>
+{shape_control(shape_keys, has_cushion)}<p class="gallery-filter-count" role="status" aria-live="polite"></p>
 </div>
 <template id="gallery-all-items">{''.join(cards)}</template>
 <script src="/assets/js/gallery-filter.js" defer></script>'''
@@ -1042,6 +1055,8 @@ def gallery_index_html(cards: str, prev_link: str = None, next_link: str = None,
         og_image=DEFAULT_OG_IMAGE,
         stylesheet_version="gallery-species-20261016",
     )
+    head_html = head_html.replace("</head>",
+        '  <link rel="stylesheet" href="/assets/css/gallery-outline-filter.css">\n</head>')
 
     return f'''<!doctype html>
 <html lang="ja">

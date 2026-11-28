@@ -1,6 +1,8 @@
 (() => {
   const controls = document.querySelector('.gallery-filter');
   const select = document.querySelector('#gallery-species');
+  const shape = document.querySelector('#gallery-shape');
+  const cushion = document.querySelector('#gallery-cushion');
   const grid = document.querySelector('main.gallery-index > .rl-gallery');
   const all = document.querySelector('#gallery-all-items');
   if (!controls || !select || !grid || !all) return;
@@ -11,11 +13,17 @@
   const page = Number(location.pathname.match(/^\/gallery\/page-([1-9]\d*)(?:\.html)?\/?$/)?.[1] || 1);
   function apply() {
     const key = select.value;
-    if (key) {
-      const cards = [...all.content.querySelectorAll('.rl-item')].filter(card => card.dataset.species === key);
+    const outline = shape?.value || '';
+    const cushionOnly = Boolean(cushion?.checked);
+    if (key || outline || cushionOnly) {
+      const cards = [...all.content.querySelectorAll('.rl-item')].filter(card =>
+        (!key || card.dataset.species === key) &&
+        (!outline || card.dataset.shape === outline) &&
+        (!cushionOnly || card.dataset.cushion === '1')
+      );
       grid.replaceChildren(...cards.map(card => card.cloneNode(true)));
       if (pager) pager.hidden = true;
-      status.textContent = `${cards.length}点 / 全${total}点から絞り込み`;
+      status.textContent = cards.length ? `${cards.length}点 / 全${total}点から絞り込み` : `条件に合う石はありません（全${total}点）`;
     } else {
       grid.replaceChildren(...original.map(node => node.cloneNode(true)));
       if (pager) pager.hidden = false;
@@ -23,14 +31,27 @@
     }
     const url = new URL(location.href);
     if (key) url.searchParams.set('species', key); else url.searchParams.delete('species');
+    if (shape) {
+      if (outline) url.searchParams.set('shape', outline); else url.searchParams.delete('shape');
+    }
+    if (cushion) {
+      if (cushionOnly) url.searchParams.set('cushion', '1'); else url.searchParams.delete('cushion');
+    }
     history.replaceState(null, '', url);
   }
   function restore() {
-    const key = new URLSearchParams(location.search).get('species') || '';
-    select.value = [...select.options].some(o => o.value === key) ? key : '';
+    const params = new URLSearchParams(location.search);
+    for (const [field, key] of [[select, 'species'], [shape, 'shape']]) {
+      if (!field) continue;
+      const value = params.get(key) || '';
+      field.value = [...field.options].some(option => option.value === value) ? value : '';
+    }
+    if (cushion) cushion.checked = params.get('cushion') === '1';
     apply();
   }
   select.addEventListener('change', apply);
+  shape?.addEventListener('change', apply);
+  cushion?.addEventListener('change', apply);
   window.addEventListener('popstate', restore);
   controls.hidden = false;
   restore();

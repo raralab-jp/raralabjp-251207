@@ -1,0 +1,172 @@
+{
+  "aquamarine-06ct-fiorello-80": {
+    "cushion": true,
+    "detail": "pentagon-cushion",
+    "shape": "pentagon"
+  },
+  "bi-color-sapphire-3689ct-round-rectangle-bca": {
+    "detail": "barrel",
+    "shape": "polygon"
+  },
+  "blue-sapphire-0280ct-cushion-in-a-square-v2": {
+    "shape": "quadrilateral"
+  },
+  "color-change-sapphire-0411ct-french-cut": {
+    "shape": "quadrilateral"
+  },
+  "dragon-garnet-0579ct-garnet-cushion": {
+    "cushion": true,
+    "detail": "cushion",
+    "shape": "quadrilateral"
+  },
+  "dragon-garnet-0626ct-maelstrom-authority": {
+    "shape": "round"
+  },
+  "garnet-0523ct-uso-da": {
+    "detail": "rectangle-cut-corner",
+    "shape": "quadrilateral"
+  },
+  "green-tourmaline-0342ct-square-step-barion": {
+    "shape": "quadrilateral"
+  },
+  "green-tourmaline-0561ct-rectangle-step-barion": {
+    "shape": "quadrilateral"
+  },
+  "green-tourmaline-0713ct-simple-square-step": {
+    "detail": "square-cut-corner",
+    "shape": "quadrilateral"
+  },
+  "kenyan-sapphire-0521ct-tessellation-27-b": {
+    "shape": "triangle"
+  },
+  "kenyan-sapphire-0526ct-new-window-for-dark-sapphire": {
+    "detail": "parallelogram",
+    "shape": "polygon"
+  },
+  "montana-sapphire-0119ct-baguette-cut-for-sapphire": {
+    "shape": "quadrilateral"
+  },
+  "montana-sapphire-0209ct-simple-jack": {
+    "shape": "round"
+  },
+  "montana-sapphire-0223ct-smallest-hex": {
+    "shape": "hexagon"
+  },
+  "montana-sapphire-0254ct-smallest-hex-apex": {
+    "shape": "hexagon"
+  },
+  "montana-sapphire-0268ct-simple-jack": {
+    "shape": "round"
+  },
+  "montana-sapphire-0299ct-orb": {
+    "shape": "round"
+  },
+  "montana-sapphire-02ct-srb-montana-sapphire": {
+    "shape": "round"
+  },
+  "montana-sapphire-0317ct-simple-jack": {
+    "shape": "round"
+  },
+  "montana-sapphire-0322ct-smallest-hex": {
+    "shape": "hexagon"
+  },
+  "montana-sapphire-0323ct-tessellation-12-f": {
+    "shape": "quadrilateral"
+  },
+  "montana-sapphire-03ct-srb-sapphire": {
+    "shape": "round"
+  },
+  "montana-sapphire-0405ct-cut-corner-rectangle-step": {
+    "detail": "rectangle-cut-corner",
+    "shape": "quadrilateral"
+  },
+  "montana-sapphire-0412ct-simple-jack": {
+    "shape": "round"
+  },
+  "montana-sapphire-0413ct-smallest-hex-apex": {
+    "shape": "hexagon"
+  },
+  "montana-sapphire-0418ct-zoras-sapphire": {
+    "shape": "pentagon"
+  },
+  "montana-sapphire-0423ct-zoras-sapphire": {
+    "shape": "pentagon"
+  },
+  "montana-sapphire-0448ct-smallest-hex-apex": {
+    "shape": "hexagon"
+  },
+  "montana-sapphire-0483ct-aperture-science": {
+    "detail": "barrel",
+    "shape": "polygon"
+  },
+  "montana-sapphire-0509ct-orb": {
+    "shape": "round"
+  },
+  "montana-sapphire-0509ct-standard-round-brilliant-cut": {
+    "shape": "round"
+  },
+  "montana-sapphire-0836ct-orb": {
+    "shape": "round"
+  },
+  "oregon-sunstone-0640ct-corky-st-clair": {
+    "shape": "round"
+  },
+  "oregon-sunstone-0908ct-temple-ruin": {
+    "shape": "round"
+  },
+  "pink-sapphire-0318ct-square-step-barion-v3": {
+    "shape": "quadrilateral"
+  },
+  "pink-tourmaline-0620ct-tessellation-29-r": {
+    "shape": "octagon"
+  },
+  "pink-tourmaline-0856ct-tessellation-13-f": {
+    "detail": "long-hexagon",
+    "shape": "hexagon"
+  },
+  "pink-tourmaline-116ct-procrastination": {
+    "shape": "quadrilateral"
+  },
+  "songea-sapphire-0518ct-tripod-for-sapphire": {
+    "detail": "dodecagon",
+    "shape": "polygon"
+  },
+  "umba-sapphire-0517ct-cushion-in-a-square": {
+    "shape": "quadrilateral"
+  },
+  "umba-zircon-0519ct-squartuguese2": {
+    "cushion": true,
+    "detail": "cushion",
+    "shape": "quadrilateral"
+  },
+  "winza-sapphire-0110ct-mirage": {
+    "shape": "hexagon"
+  },
+  "winza-sapphire-0193ct-coffin-cut-for-sapphire": {
+    "detail": "coffin",
+    "shape": "polygon"
+  },
+  "winza-sapphire-0355ct-flatback-coffin-cut": {
+    "detail": "coffin",
+    "shape": "polygon"
+  },
+  "winza-sapphire-0370ct-tessellation-27-b": {
+    "shape": "triangle"
+  },
+  "winza-sapphire-0510ct-princess-cut": {
+    "shape": "quadrilateral"
+  },
+  "zircon-0718ct-bright-rose": {
+    "shape": "round"
+  },
+  "zircon-1019ct-tessellation-20": {
+    "cushion": true,
+    "detail": "cushion",
+    "shape": "quadrilateral"
+  },
+  "zircon-1290ct-squartuguese2": {
+    "cushion": true,
+    "detail": "cushion",
+    "shape": "quadrilateral"
+  }
+}
