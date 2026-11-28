@@ -1019,7 +1019,7 @@ def gallery_filter_html(items):
 {shape_control(shape_keys, has_cushion)}<p class="gallery-filter-count" role="status" aria-live="polite"></p>
 </div>
 <template id="gallery-all-items">{''.join(cards)}</template>
-<script src="/assets/js/gallery-filter.js?v=shape-20261128-1" defer></script>'''
+<script src="/assets/js/gallery-filter.js?v=shape-counts-20261128-1" defer></script>'''
 
 def gallery_index_html(cards: str, prev_link: str = None, next_link: str = None, canonical: str = "", all_items=None) -> str:
     """

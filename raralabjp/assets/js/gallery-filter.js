@@ -9,18 +9,38 @@
   const original = [...grid.childNodes].map(node => node.cloneNode(true));
   const pager = document.querySelector('.gallery-pager');
   const status = controls.querySelector('[role="status"]');
-  const total = all.content.querySelectorAll('.rl-item').length;
+  const inventory = [...all.content.querySelectorAll('.rl-item')];
+  const total = inventory.length;
+  // Option labels are fixed; counts depend on the other active filters.
+  const optionsFor = field => field ? [...field.options].map(option => ({
+    option, label: option.textContent.replace(/（[0-9]+）$/, ''),
+  })) : [];
+  const speciesOptions = optionsFor(select);
+  const shapeOptions = optionsFor(shape);
+  function updateCounts(options, facet, candidates) {
+    const counts = new Map();
+    for (const {dataset} of candidates) {
+      const value = dataset[facet];
+      if (value) counts.set(value, (counts.get(value) || 0) + 1);
+    }
+    for (const {option, label} of options) {
+      const count = option.value ? (counts.get(option.value) || 0) : candidates.length;
+      const text = `${label}（${count}）`;
+      if (option.textContent !== text) option.textContent = text;
+    }
+  }
   const page = Number(location.pathname.match(/^\/gallery\/page-([1-9]\d*)(?:\.html)?\/?$/)?.[1] || 1);
   function apply() {
     const key = select.value;
     const outline = shape?.value || '';
     const cushionOnly = Boolean(cushion?.checked);
+    const eligible = cushionOnly ? inventory.filter(card => card.dataset.cushion === '1') : inventory;
+    const byShape = eligible.filter(card => !outline || card.dataset.shape === outline);
+    const bySpecies = eligible.filter(card => !key || card.dataset.species === key);
+    updateCounts(speciesOptions, 'species', byShape);
+    updateCounts(shapeOptions, 'shape', bySpecies);
     if (key || outline || cushionOnly) {
-      const cards = [...all.content.querySelectorAll('.rl-item')].filter(card =>
-        (!key || card.dataset.species === key) &&
-        (!outline || card.dataset.shape === outline) &&
-        (!cushionOnly || card.dataset.cushion === '1')
-      );
+      const cards = byShape.filter(card => !key || card.dataset.species === key);
       grid.replaceChildren(...cards.map(card => card.cloneNode(true)));
       if (pager) pager.hidden = true;
       status.textContent = cards.length ? `${cards.length}点 / 全${total}点から絞り込み` : `条件に合う石はありません（全${total}点）`;
