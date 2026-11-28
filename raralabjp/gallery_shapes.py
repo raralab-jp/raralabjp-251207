@@ -11,7 +11,7 @@ SHAPES = {
     "round": "丸",
     "oval": "オーバル",
     "triangle": "三角形",
-    "quadrilateral": "四角",
+    "quadrilateral": "四角形",
     "pentagon": "五角形",
     "hexagon": "六角形",
     "heptagon": "七角形",
