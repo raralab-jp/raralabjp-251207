@@ -14,6 +14,16 @@
   "color-change-sapphire-0411ct-french-cut": {
     "shape": "quadrilateral"
   },
+  "demantoid-garnet-0492ct-fancy-cut": {
+    "cushion": false,
+    "detail": "",
+    "shape": "polygon"
+  },
+  "demantoid-garnet-1156ct-fancy-cut": {
+    "cushion": false,
+    "detail": "",
+    "shape": "polygon"
+  },
   "dragon-garnet-0579ct-garnet-cushion": {
     "cushion": true,
     "detail": "cushion",
