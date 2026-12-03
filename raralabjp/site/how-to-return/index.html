@@ -45,6 +45,8 @@
 
 <body>
   <h1>返品について</h1>
+  <p><a href="#return-form">返品のご連絡はこちら</a></p>
+
 
   <p>
     awai facetsでは、商品到着後に実物をご確認いただき、イメージと異なる場合にも、
@@ -114,5 +116,51 @@
   </section>
 
 <script defer src="/assets/js/analytics-consent.js?v=20261115b"></script>
+<style>
+  .return-form { margin:2rem 0; padding:1.4rem 0 0; border-top:1px solid #ddd; }
+  .return-form h2 { font-size:1.35rem; margin:.25rem 0 1rem; }
+  .return-form form { max-width:560px; display:grid; gap:.45rem; }
+  .return-form label { font-weight:600; line-height:1.6; margin-top:.5rem; }
+  .return-form input:not([name=website]), .return-form select, .return-form textarea { font:inherit; color:inherit; background:#fff; box-sizing:border-box; width:100%; padding:.52rem .65rem; border:1px solid #888; border-radius:3px; }
+  .return-form textarea { resize:vertical; }
+  .return-form button { justify-self:start; min-height:44px; padding:.45rem 1rem; background:#242424; color:#fff; border:1px solid #242424; border-radius:3px; font:inherit; cursor:pointer; }
+  .return-form :focus-visible { outline:2px solid #315d76; outline-offset:3px; }
+  .return-form .return-trap { position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden; }
+  .return-form .return-received { display:none; }
+  .return-form .return-received:target { display:block; border-left:3px solid #555; padding:.2rem .85rem; margin:0 0 1rem; }
+  .return-form .return-received:target ~ form { display:none; }
+  .return-form .return-note { margin:.3rem 0 .6rem; font-size:.92rem; color:#444; }
+</style>
+<section class="return-form" id="return-form" aria-labelledby="return-form-heading">
+  <h2 id="return-form-heading">返品のご連絡</h2>
+  <p>返品を希望される場合は、返送前にご連絡ください。ご注文を確認したうえで、返送方法をメールでご案内します。</p>
+  <p id="return-received" class="return-received" tabindex="-1">送信しました。ご注文を確認し、返送方法はメールでご案内します。返品や返金が確定したわけではありません。</p>
+  <form method="post" action="/api/returns" accept-charset="UTF-8">
+    <label for="return-order">注文番号（必須）</label>
+    <input id="return-order" name="order_number" required maxlength="42" autocapitalize="off" spellcheck="false" autocomplete="off" aria-describedby="return-order-hint">
+    <p class="return-note" id="return-order-hint">注文確認メールまたは納品書に記載の番号です。</p>
+    <label for="return-email">ご注文時のメールアドレス（必須）</label>
+    <input id="return-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+    <label for="return-reason">ご連絡の種別（必須）</label>
+    <select id="return-reason" name="reason" required>
+      <option value="">選んでください</option>
+      <option value="customer">お客様のご都合</option>
+      <option value="defect">商品不良・到着時の破損</option>
+      <option value="wrong_item">注文と異なる商品が届いた</option>
+      <option value="other">その他・分からない</option>
+    </select>
+    <label for="return-message">商品名・補足（任意）</label>
+    <textarea id="return-message" name="message" maxlength="500" rows="4" aria-describedby="return-message-hint"></textarea>
+    <p class="return-note" id="return-message-hint">複数の商品をご注文の場合は対象の商品名をご記入ください。住所、カード情報、口座番号は書かないでください。</p>
+    <div class="return-trap" aria-hidden="true"><label for="return-website">空欄のまま</label><input id="return-website" name="website" tabindex="-1" autocomplete="off"></div>
+    <p class="return-note">入力内容は注文の照合と返品対応に使います。<a href="/privacypolicy-jp/">プライバシーポリシー</a></p>
+    <div class="cf-turnstile" data-sitekey="0x4AAAAAAGeUfQTr0QJLimAf" data-action="return_intake" data-language="ja" data-size="flexible"></div>
+    <button type="submit">返品の連絡を送る</button>
+  </form>
+  <p>フォームが使えないときは、注文番号と商品名を添えて <a href="mailto:support@awaifacets.com">support@awaifacets.com</a> へご連絡ください。</p>
+  <p class="return-note"><a href="/tokutei-jp/">特定商取引法に基づく表記</a></p>
+</section>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
 </body>
 </html>
