@@ -5,6 +5,7 @@ import shutil
 import sys
 from note_feed import refresh as refresh_note, load as load_note, render as render_note
 from urllib.parse import urlsplit
+from gallery_sales import TOP_SHOP_LINK_SLUGS, display_description, load_statuses, render_purchase, status_for
 
 from labels import (
     STONE_LABELS,
@@ -38,12 +39,6 @@ OUT_GALLERY = SITE_ROOT / "gallery"
 OUT_GALLERY.mkdir(parents=True, exist_ok=True)
 PAGE_SIZE = 24
 
-# Trial limited to these two Gallery pages; keep the existing bottom link.
-TOP_SHOP_LINK_SLUGS = {
-    "winza-sapphire-0110ct-mirage",
-    "pink-tourmaline-0856ct-tessellation-13-f",
-}
-
 NEWS_CSV        = ROOT / "assets" / "news" / "news.csv"
 NEWS_BODY_DIR   = ROOT / "assets" / "news" / "body"
 NEWS_IMAGES_DIR = ROOT / "assets" / "news" / "images"
@@ -72,7 +67,7 @@ def _s(v) -> str:
         return ""
     return str(v).strip()
 
-def build_gallery_description(it: dict) -> str:
+def build_gallery_description(it: dict, sale_status: str = "unknown") -> str:
     stone  = _s(it.get("stone"))
     carat  = _s(it.get("carat"))
     origin = _s(it.get("origin_en"))
@@ -87,7 +82,7 @@ def build_gallery_description(it: dict) -> str:
 
     if origin:
         base.append(f"産地：{origin}。")
-    base.append("写真、制作過程、スペック、購入ページへのリンクを掲載しています。")
+    base.append(display_description(it, sale_status))
 
     return " ".join(base)
 
@@ -1185,6 +1180,7 @@ def validated_note_url(value):
 def detail_html(it):
     """ギャラリー／詳細ページ（1石）のフルHTMLを返す。"""
     slug   = it["slug"]
+    sale_status = status_for(it, load_statuses(DATA.with_name("gallery_sales.json")))
     stone  = it.get("stone","")
     carat = _s(it.get("carat"))
     design = it.get("design_name","")
@@ -1322,7 +1318,6 @@ def detail_html(it):
         design_en = (it.get("design_name") or "").strip()
         faceter   = (it.get("faceted_by") or "").strip()
         origin_en = (it.get("origin_en") or "").strip()
-        product_url = (it.get("shop_url") or "").strip()
 
         mod_note = (it.get("modification_note") or "").strip()
 
@@ -1348,13 +1343,9 @@ def detail_html(it):
         if final_lines:
             plate_html = '<section class="plate">\n' + "\n".join(final_lines) + "\n</section>"
 
-        if product_url:
-            cta_html = f'''<section class="cta-block">
-  <a href="{html.escape(product_url)}" class="cta-link" target="_blank" rel="noopener">商品を見る →</a>
-</section>'''
-
-    if cta_html and slug in TOP_SHOP_LINK_SLUGS:
-        top_cta_html = cta_html.replace('class="cta-block"', 'class="cta-block cta-block--top"', 1)
+        cta_html = render_purchase(it, sale_status)
+        if slug in TOP_SHOP_LINK_SLUGS:
+            top_cta_html = render_purchase(it, sale_status, top=True)
 
     note_url = validated_note_url(it.get("note_url"))
     note_html = (
@@ -1372,7 +1363,7 @@ def detail_html(it):
     seo_title = f"{h1_title} | awai facets"
 
     canonical = build_gallery_canonical(slug)
-    description = build_gallery_description(it)
+    description = build_gallery_description(it, sale_status)
 
     # og:image は「ヒーロー画像があれば使う」。Xの見栄え重視なら jpg(4k) 推奨
     og_image = ""

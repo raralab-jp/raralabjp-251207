@@ -243,6 +243,14 @@ main.detail section.cta-block{
   margin-top: calc(var(--detail-gap) * 1.3); /* 一呼吸 */
 }
 
+main.detail .cta-sale-status{
+  margin: 0;
+  color: #555;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
 main.detail a.cta-link{
   display: inline-block;
   font-size: 0.95rem;

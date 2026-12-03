@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "by_sku": {
+    "240724B": {
+      "status": "sold_out",
+      "square_item_id": "88"
+    },
+    "250122A": {
+      "status": "sold_out",
+      "square_item_id": "110"
+    },
+    "250122C": {
+      "status": "sold_out",
+      "square_item_id": "112"
+    },
+    "250131E": {
+      "status": "sold_out",
+      "square_item_id": "109"
+    },
+    "250215D": {
+      "status": "sold_out",
+      "square_item_id": "108"
+    },
+    "250413D": {
+      "status": "sold_out",
+      "square_item_id": "AOAVBAB3SSHZRXJTNR37EOHZ"
+    },
+    "250429A": {
+      "status": "sold_out",
+      "square_item_id": "119"
+    },
+    "261129B": {
+      "status": "sold_out",
+      "square_item_id": "TOSCIT3D2PRY6NYTOOL5HBSA"
+    }
+  }
+}
