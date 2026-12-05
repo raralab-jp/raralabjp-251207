@@ -1269,10 +1269,13 @@ def detail_html(it):
     video_url = it.get("video_url")
     if video_url:
         video_html = f'''
-  <section class="hero-video">
+  <section class="hero-video" aria-label="動画">
+    <p class="thumbs-label">動画</p>
     <div class="hero-video-inner">
       <iframe
         src="{html.escape(video_url)}"
+        title="作品の動画"
+        loading="lazy"
         allow="autoplay; encrypted-media"
         allowfullscreen
       ></iframe>
@@ -1297,15 +1300,15 @@ def detail_html(it):
         label_html = f'<p class="thumbs-label">{html.escape(label_text)}</p>\n' if label_text else ""
         return label_html + f'<div class="thumbs thumbs--{kind}">\n' + "\n".join(items) + "\n</div>"
 
-    blocks = []
-    if thumbs:
-        blocks.append(render_thumbs_block(thumbs, "", kind="photos"))
-    if process_thumbs:
-        blocks.append(render_thumbs_block(process_thumbs, "Making", kind="process"))
+    def wrap_thumbs(content):
+        return '<section class="thumbs-wrap">\n' + content + '\n</section>' if content else ""
 
-    thumbs_html = ""
-    if blocks:
-        thumbs_html = '<section class="thumbs-wrap">\n' + "\n".join(blocks) + "\n</section>"
+    photo_block = render_thumbs_block(thumbs, "", kind="photos")
+    making_block = render_thumbs_block(process_thumbs, "Making", kind="process")
+    if video_html:
+        media_html = wrap_thumbs(photo_block) + "\n" + video_html + "\n" + wrap_thumbs(making_block)
+    else:
+        media_html = wrap_thumbs("\n".join(b for b in (photo_block, making_block) if b))
 
     plate_html = ""
     cta_html   = ""
@@ -1392,8 +1395,8 @@ def detail_html(it):
   <section class="hero{' hero--top-shop' if top_cta_html else ''}">
     {hero_html}
   </section>
-  {top_cta_html + chr(10) + "  " if top_cta_html else ""}{video_html}
-  {thumbs_html}
+  {top_cta_html}
+  {media_html}
   {plate_html}
   {note_html + chr(10) + "  " if note_html else ""}{cta_html}
 </main>
