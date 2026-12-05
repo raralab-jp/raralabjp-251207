@@ -1270,7 +1270,6 @@ def detail_html(it):
     if video_url:
         video_html = f'''
   <section class="hero-video" aria-label="動画">
-    <p class="thumbs-label">動画</p>
     <div class="hero-video-inner">
       <iframe
         src="{html.escape(video_url)}"
