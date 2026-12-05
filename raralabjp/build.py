@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import json, html, re, csv, argparse
+from hashlib import sha256
 from pathlib import Path
 import shutil
 import sys
@@ -97,12 +98,42 @@ def build_news_description(body_html: str, fallback_title: str = "") -> str:
         txt = fallback_title or "awai facetsのNews記事です。"
     return txt[:160]
 
-def render_head(*, title: str, description: str, canonical: str, og_image: str = "", twitter_site: str = "@awaifacets", stylesheet_version: str = "") -> str:
+def site_stylesheet_href() -> str:
+    """Use one cache key tied to the actual CSS bytes for every generated page."""
+    css = ROOT / "assets" / "css" / "site.css"
+    version = sha256(css.read_bytes()).hexdigest()[:16]
+    return f"/assets/css/site.css?v={version}"
+
+
+_SITE_STYLESHEET_LINK = re.compile(
+    r'(<link rel="stylesheet" href=")/assets/css/site\.css(?:\?[^"]*)?(">)'
+)
+
+
+def sync_signature_stylesheet_links() -> int:
+    """Refresh shared-header HTML not rewritten by this particular build."""
+    href = site_stylesheet_href().encode()
+    pattern = re.compile(_SITE_STYLESHEET_LINK.pattern.encode())
+    updated = 0
+    for p in SITE_ROOT.rglob("*.html"):
+        if "assets" in p.relative_to(SITE_ROOT).parts:
+            continue
+        raw = p.read_bytes()
+        if b'<header class="site-header site-header--signature">' not in raw:
+            continue
+        result, count = pattern.subn(lambda m: m[1] + href + m[2], raw)
+        if count != 1:
+            raise ValueError(f"Expected a single shared stylesheet on {p.relative_to(SITE_ROOT)}")
+        if result != raw:
+            p.write_bytes(result)
+            updated += 1
+    return updated
+
+
+def render_head(*, title: str, description: str, canonical: str, og_image: str = "", twitter_site: str = "@awaifacets") -> str:
     # og_image は絶対URLを推奨
-    og_type = "article"  # ギャラリー詳細はとりあえず article でOK（後でProductでも可）
-    stylesheet_href = "/assets/css/site.css"
-    if stylesheet_version:
-        stylesheet_href += f"?v={html.escape(stylesheet_version)}"
+    og_type = "article"
+    stylesheet_href = site_stylesheet_href()
 
     parts = [
         '<head>',
@@ -1052,7 +1083,6 @@ def gallery_index_html(cards: str, prev_link: str = None, next_link: str = None,
         description=description,
         canonical=can,
         og_image=DEFAULT_OG_IMAGE,
-        stylesheet_version="gallery-species-20261016",
     )
     head_html = head_html.replace("</head>",
         '  <link rel="stylesheet" href="/assets/css/gallery-outline-filter.css">\n</head>')
@@ -1148,7 +1178,6 @@ def top_index_html(new_cards: str, top_news_cards_html: str) -> str:
         description=description,
         canonical=canonical,
         og_image=og_image,
-        stylesheet_version="20261102-journal",
     )
 
     return f'''<!doctype html>
@@ -1996,6 +2025,7 @@ def build(skip_note_refresh=False):
         print("[gemdiary] skip: assets/gemdiary/body not found")
 
     normalize_published_html()
+    sync_signature_stylesheet_links()
     from analytics_install import install as install_analytics
     install_analytics(SITE_ROOT)
 
