@@ -75,3 +75,51 @@
 .site-nav.hero-cta{
   /* background / border / padding 等が勝手に付くならここで上書き */
 }
+
+/* Signature header: quiet, aligned with the content; no change to legacy pages. */
+.site-header--signature .site-header-inner {
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-block: 10px;
+}
+
+.site-header--signature .site-logo a {
+  min-height: 44px;
+  font-size: 24px;
+  color: #585858;
+  white-space: nowrap;
+}
+
+.site-header--signature .site-nav {
+  max-width: none;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  justify-content: flex-end;
+  column-gap: 18px;
+  row-gap: 0;
+}
+
+.site-header--signature .site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 0;
+}
+
+.site-header--signature a:focus-visible {
+  outline: 2px solid #585858;
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .site-header--signature .site-header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding-block: 8px 4px;
+  }
+
+  .site-header--signature .site-logo a { font-size: 23px; }
+  .site-header--signature .site-nav { justify-content: flex-start; }
+}

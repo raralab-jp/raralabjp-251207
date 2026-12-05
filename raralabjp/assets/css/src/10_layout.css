@@ -26,6 +26,8 @@ main {
 
 /* nav の直後に来る main は、全部同じ呼吸にする（detailにも勝つ） */
 .site-nav + main,
-.site-nav + main.detail{
+.site-nav + main.detail,
+.site-header--signature + main,
+.site-header--signature + main.detail{
   padding-top: calc(24px + var(--nav-to-main-gap)) !important;
 }

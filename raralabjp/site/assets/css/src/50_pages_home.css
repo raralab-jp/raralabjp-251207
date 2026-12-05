@@ -46,7 +46,7 @@ body.home .top-sections:empty{ display: none; }
 /* Top内の主要ブロックを同一コンテナに揃える */
 body.home .site-header-inner,
 body.home .hero,
-body.home .hero-cta.site-nav,
+body.home > .hero-cta.site-nav,
 body.home .top-intro,
 body.home .top-section,
 body.home .top-more,
@@ -74,7 +74,7 @@ body.home .hero{
   margin-bottom: clamp(14px, 2.2vw, 22px); /* ←調整ポイント */
 }
 
-body.home .hero-cta.site-nav{
+body.home > .hero-cta.site-nav{
   margin-top: 10px;
   margin-bottom: 18px; /* ←調整ポイント */
 }

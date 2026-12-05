@@ -142,6 +142,17 @@ def render_partial(name: str) -> str:
     return p.read_text(encoding="utf-8") if p.exists() else ""
 
 
+def render_site_header() -> str:
+    """Compose one shared wordmark/navigation landmark, before page content."""
+    logo = render_partial("top_logo.html").strip()
+    nav = render_partial("nav_main.html").strip()
+    closing = "  </div>\n</header>"
+    if not logo.endswith(closing) or not nav:
+        raise ValueError("Incomplete shared site header partials")
+    logo = logo.replace('class="site-header"', 'class="site-header site-header--signature"', 1)
+    return logo[:-len(closing)] + "\n".join("    " + line for line in nav.splitlines()) + "\n" + closing
+
+
 def rewrite_legacy_urls(html_text: str) -> str:
     """公開HTML内の旧ブランドURL・アカウントURLを現行URLへ揃える。"""
     replacements = (
@@ -562,8 +573,7 @@ def news_index_html(cards: str, prev_link: str = None, next_link: str = None, ca
 
     pager_html = "\n".join(pager_parts)
 
-    logo_html = render_partial("top_logo.html")
-    nav_html  = render_partial("nav_main.html")
+    header_html = render_site_header()
 
     seo_title = "News | awai facets"
     description = "awai facetsの活動に関する更新情報をまとめています。出品やサイト更新など、節目となる内容を掲載しています。"
@@ -582,8 +592,7 @@ def news_index_html(cards: str, prev_link: str = None, next_link: str = None, ca
 <html lang="ja">
 {head_html}
 <body>
-{logo_html}
-{nav_html}
+{header_html}
 <main class="news-index">
 
   <section class="gallery-head">
@@ -654,15 +663,13 @@ def gemdiary_detail_html(meta: dict, body_html: str) -> str:
         og_image=""
     )
 
-    logo_html = render_partial("top_logo.html")
-    nav_html  = render_partial("nav_main.html")
+    header_html = render_site_header()
 
     return f'''<!doctype html>
 <html lang="ja">
 {head_html}
 <body>
-{logo_html}
-{nav_html}
+{header_html}
   <main class="detail gemdiary-detail">
     <article>
       <h1>{title}</h1>
@@ -733,15 +740,13 @@ def news_detail_html(news: dict, body_html: str) -> str:
         og_image=og_image
     )
 
-    logo_html = render_partial("top_logo.html")
-    nav_html  = render_partial("nav_main.html")
+    header_html = render_site_header()
 
     return f'''<!doctype html>
 <html lang="ja">
 {head_html}
 <body>
-{logo_html}
-{nav_html}
+{header_html}
   <main class="detail news-detail">
     <article>
 {hero_block}{body_block}
@@ -1035,8 +1040,7 @@ def gallery_index_html(cards: str, prev_link: str = None, next_link: str = None,
 
     pager_html = "\n".join(pager_parts)
 
-    logo_html = render_partial("top_logo.html")
-    nav_html  = render_partial("nav_main.html")
+    header_html = render_site_header()
 
     seo_title = "Gallery | awai facets"
     description = "awai facetsがこれまでに制作した作品ギャラリーです。写真、制作過程、スペック、購入ページへのリンクを掲載しています。販売状況はショップの商品ページでご確認いただけます。"
@@ -1057,8 +1061,7 @@ def gallery_index_html(cards: str, prev_link: str = None, next_link: str = None,
 <html lang="ja">
 {head_html}
 <body>
-{logo_html}
-{nav_html}
+{header_html}
 <main class="gallery-index">
 
   <section class="gallery-head">
@@ -1102,9 +1105,8 @@ def top_index_html(new_cards: str, top_news_cards_html: str) -> str:
     トップページ（/index.html）のHTML。
     News は日付と記事リンクのみの一覧を最新3件表示する。
     """
-    logo_html      = render_partial("top_logo.html")
+    header_html = render_site_header()
     hero_html      = read_top_hero()
-    nav_html       = render_partial("nav_main.html")
     intro_html     = read_intro()
     sections_html  = read_file(ROOT / "assets" / "partials" / "top_sections.html")
     more_html      = render_note(load_note(ROOT))
@@ -1153,9 +1155,8 @@ def top_index_html(new_cards: str, top_news_cards_html: str) -> str:
 <html lang="ja">
 {head_html}
 <body class="home">
-{logo_html}
+{header_html}
 {hero_html}
-{nav_html}
 {intro_html}
 {sections_html}
 {gallery_block}
@@ -1357,8 +1358,7 @@ def detail_html(it):
         '</section>'
     ) if note_url else ""
 
-    logo_html = render_partial("top_logo.html")
-    nav_html  = render_partial("nav_main.html")
+    header_html = render_site_header()
 
     # ---- SEO values ----
     h1_title = title  # 既存の見出し用
@@ -1385,8 +1385,7 @@ def detail_html(it):
 <html lang="ja">
 {head_html}
 <body>
-{logo_html}
-{nav_html}
+{header_html}
 <main class="detail">
   {breadcrumb}
   <h1 class="title">{html.escape(h1_title)}</h1>
