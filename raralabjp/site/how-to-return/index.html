@@ -56,11 +56,11 @@
   <section class="legal-section">
     <h3>お客様都合による返品</h3>
     <ul>
-      <li>商品到着後7日以内に、<a href="mailto:support@awaifacets.com">support@awaifacets.com</a>までメールでご連絡ください。</li>
+      <li>商品到着後7日以内に、<a href="#return-form">返品フォーム</a>またはメール（<a href="mailto:support@awaifacets.com">support@awaifacets.com</a>）でご連絡ください。</li>
       <li>未使用・未加工の商品に限ります。</li>
       <li>返送料はお客様のご負担となります。</li>
       <li>追跡可能な配送方法を利用し、元払いでご返送ください。</li>
-      <li>返送先住所は、返品受付後にメールで個別にご案内します。</li>
+      <li>返送先は納品書をご確認ください。納品書に記載がない場合やお手元にない場合は、個別にご案内します。</li>
       <li>事前のご連絡なく返送された商品は、お受け取りできない場合があります。</li>
     </ul>
   </section>
@@ -72,7 +72,7 @@
       その他当店の責任による返品の場合は、返送料を当店が負担します。
     </p>
     <p>
-      商品到着後7日以内に<a href="mailto:support@awaifacets.com">support@awaifacets.com</a>までご連絡ください。
+      商品到着後7日以内に<a href="#return-form">返品フォーム</a>またはメール（<a href="mailto:support@awaifacets.com">support@awaifacets.com</a>）でご連絡ください。
       返送方法を個別にご案内します。
     </p>
   </section>
@@ -107,10 +107,10 @@
   <section class="legal-section">
     <h3>返品の手順</h3>
     <ol>
-      <li>商品到着後7日以内に<a href="mailto:support@awaifacets.com">support@awaifacets.com</a>へメールをお送りください。</li>
+      <li>商品到着後7日以内に<a href="#return-form">返品フォーム</a>またはメール（<a href="mailto:support@awaifacets.com">support@awaifacets.com</a>）でご連絡ください。</li>
       <li>メールに注文番号、商品名をご記載ください。差し支えなければ、返品理由もお知らせください。</li>
-      <li>当店から返品受付と返送先住所をご案内します。</li>
-      <li>商品と付属品を、追跡可能な配送方法で元払いにてご返送ください。</li>
+      <li>当店から受付のご連絡が届くまで、発送はお待ちください。返送先は納品書をご確認ください。納品書に記載がない場合やお手元にない場合は、個別にご案内します。</li>
+      <li>商品と付属品をご返送ください。お客様都合の場合は、追跡可能な配送方法で元払いにてお送りください。誤配送・到着時の破損などの場合は、当店からの案内に沿ってお送りください。</li>
       <li>商品到着後、状態を確認して返金処理を行います。</li>
     </ol>
   </section>
@@ -133,8 +133,8 @@
 </style>
 <section class="return-form" id="return-form" aria-labelledby="return-form-heading">
   <h2 id="return-form-heading">返品のご連絡</h2>
-  <p>返品を希望される場合は、返送前にご連絡ください。ご注文を確認したうえで、返送方法をメールでご案内します。</p>
-  <p id="return-received" class="return-received" tabindex="-1">送信しました。ご注文を確認し、返送方法はメールでご案内します。返品や返金が確定したわけではありません。</p>
+  <p>返品をご希望の場合は、返送前にフォームまたはメールでご連絡ください。当店から受付のご連絡が届くまで、発送はお待ちください。返送先は納品書をご確認ください。</p>
+  <p id="return-received" class="return-received" tabindex="-1">送信しました。当店から受付のご連絡が届くまで、発送はお待ちください。返品や返金が確定したわけではありません。</p>
   <form method="post" action="/api/returns" accept-charset="UTF-8">
     <label for="return-order">注文番号（必須）</label>
     <input id="return-order" name="order_number" required maxlength="42" autocapitalize="off" spellcheck="false" autocomplete="off" aria-describedby="return-order-hint">
