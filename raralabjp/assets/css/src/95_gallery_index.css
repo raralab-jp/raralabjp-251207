@@ -1,0 +1,40 @@
+/* Gallery list body only. Preserve the shared A header, DOM order, gallery runtime and all links. */
+main.gallery-index .gallery-head { margin-bottom: 20px; }
+main.gallery-index .gallery-head h1 {
+  margin: 0 0 10px;
+  font-size: clamp(1.5rem, 2.3vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.23;
+  letter-spacing: .01em;
+  color: #2b2b2b;
+}
+main.gallery-index .gallery-head .gallery-note {
+  font-size: .875rem;
+  line-height: 1.58;
+  color: #525252;
+  opacity: 1;
+}
+main.gallery-index .gallery-head .gallery-note p { margin: 0; }
+main.gallery-index .gallery-head .gallery-note p+p { margin-top: .42em; }
+main.gallery-index .gallery-filter {
+  margin: 0 0 22px;
+  padding: 0 0 12px;
+  border-top: 0;
+  border-bottom: 1px solid #dedede;
+  gap: 8px 12px;
+}
+main.gallery-index .gallery-filter-field { min-width: 0; }
+main.gallery-index .gallery-filter-field label { font-size: .75rem; color: #4c4c4c; }
+main.gallery-index .gallery-filter select {
+  min-height: 44px;
+  color: #333;
+  border-color: #ababab;
+  border-radius: 3px;
+}
+main.gallery-index .gallery-filter-count { color: #525252; opacity: 1; }
+main.gallery-index .rl-caption { margin: 7px 0 1px; line-height: 1.4; color: #444; }
+main.gallery-index .rl-title { font-size: .875rem; font-weight: 400; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  main.gallery-index .gallery-head { margin-bottom: 17px; }
+  main.gallery-index .gallery-filter { margin-bottom: 16px; padding-bottom: 10px; }
+}
