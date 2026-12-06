@@ -1,6 +1,14 @@
 {
   "articles": [
     {
+      "id": "n83ad4c9d4d6b",
+      "image": "images/609efc53f88be84929b3acd6227108690ae294dc1acf2123aaa6b1d5a73f6dd8.webp",
+      "image_sha256": "609efc53f88be84929b3acd6227108690ae294dc1acf2123aaa6b1d5a73f6dd8",
+      "published": "2026-12-06T20:01:09+09:00",
+      "title": "ひし形に走る細い光。オレゴン・サンストーンができるまで",
+      "url": "https://note.com/awaifacets/n/n83ad4c9d4d6b"
+    },
+    {
       "id": "n77d3a9f71add",
       "image": "images/a44d182f400c9b48ede66a4e0b7d381ca63f82c2cd08c35050844a43e61c9179.webp",
       "image_sha256": "a44d182f400c9b48ede66a4e0b7d381ca63f82c2cd08c35050844a43e61c9179",
@@ -15,16 +23,8 @@
       "published": "2026-11-02T20:35:44+09:00",
       "title": "非加熱検査を頼んだのに、「通常－加熱」？",
       "url": "https://note.com/awaifacets/n/n829f07dca083"
-    },
-    {
-      "id": "n654723b8e1a9",
-      "image": "images/8a212219460b881a15f2e2efbe712154d6291c34578c9b448823a162d395eafd.webp",
-      "image_sha256": "8a212219460b881a15f2e2efbe712154d6291c34578c9b448823a162d395eafd",
-      "published": "2026-10-27T20:04:43+09:00",
-      "title": "スクエアの次は長方形。残った厚みに合わせて磨いたミント・トルマリン",
-      "url": "https://note.com/awaifacets/n/n654723b8e1a9"
     }
   ],
-  "generation": "0723e0fe3f8bd7b279d1c0b3d8b31064d78947cd9034193d43ca760860ad5312",
+  "generation": "59452a3e86606190880298b511114dd7f805cb2ec026483a1f2961a4ef6f159e",
   "schema": 1
 }
