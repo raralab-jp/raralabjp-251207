@@ -851,7 +851,7 @@ def path_to_large(src_path: str) -> str:
     return f"/assets/images/large/{stem}.webp"
 
 
-def all_images(slug: str, image_order: str = ""):
+def all_images(slug: str, image_order: str = "", listed_only: bool = False):
     """
     サムネ用フォルダから slug で始まるファイルを列挙する。
     WebP と JPG/PNG が重複している場合、WebP を優先して採用し、JPG/PNG は除外する。
@@ -930,7 +930,8 @@ def all_images(slug: str, image_order: str = ""):
 
     remaining = [path for (nid, path) in normals_with_id if path not in used]
     remaining.sort()
-    ordered_normals.extend(remaining)
+    if not listed_only:
+        ordered_normals.extend(remaining)
 
     covers_sorted = sorted(covers)
     paths = covers_sorted + ordered_normals
@@ -1244,7 +1245,6 @@ def detail_html(it):
     ]
 
     image_order = " ".join(order_ids)
-    thumbs_all = all_images(slug, image_order=image_order)
 
     process_order = (it.get("process_image_order", "") or "").strip()
 
@@ -1264,6 +1264,10 @@ def detail_html(it):
             if stem == pref:
                 return ""
         return stem
+
+    listed_only = it.get("image_selection_policy") == "listed-only"
+    included_order = " ".join(order_ids + process_ids) if listed_only else image_order
+    thumbs_all = all_images(slug, image_order=included_order, listed_only=listed_only)
 
     process_set = set(process_ids)
     order_index = {pid: i for i, pid in enumerate(process_ids)}

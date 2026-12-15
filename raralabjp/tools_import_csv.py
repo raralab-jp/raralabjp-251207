@@ -128,6 +128,11 @@ with csvp.open(newline="", encoding="utf-8") as f:
             "additional_note": S("additional_note") or None,
             "design_is_named": design_is_named,
         })
+        image_policy = S("image_selection_policy")
+        if image_policy == "listed-only":
+            it["image_selection_policy"] = image_policy
+        elif it.get("image_selection_policy") == "listed-only" and image_policy == "explicit":
+            it["image_selection_policy"] = image_policy
         index[slug] = it
 
 # 日付で降順ソート
