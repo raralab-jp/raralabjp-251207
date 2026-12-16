@@ -404,6 +404,22 @@ def read_items():
     return items
 
 
+# Optional resurfacing dates affect only Gallery indexes, never item publication dates
+# or the homepage. Use ISO dates and remove an entry if its resurfacing is withdrawn.
+GALLERY_REFRESH_DATES = {
+    "montana-sapphire-0836ct-orb": "2026-12-16",
+}
+
+
+def ordered_gallery_items(items):
+    def key(item):
+        published = item.get("date") or ""
+        refreshed = GALLERY_REFRESH_DATES.get(item["slug"], "")
+        # On the same date, new publications take precedence over resurfaced works.
+        return (max(published, refreshed), published >= refreshed)
+    return sorted(items, key=key, reverse=True)
+
+
 def read_news_items():
     """
     assets/news/news.csv を読み込んで、日付降順に並べた dict のリストを返す。
@@ -1890,7 +1906,8 @@ def build(skip_note_refresh=False):
     items = read_items()  # date 降順（新しい順）でソート済み
 
     # ---- ギャラリー一覧（ページ分割）----
-    pages = [items[i:i + PAGE_SIZE] for i in range(0, len(items), PAGE_SIZE)]
+    gallery_items = ordered_gallery_items(items)
+    pages = [gallery_items[i:i + PAGE_SIZE] for i in range(0, len(gallery_items), PAGE_SIZE)]
     page_count = len(pages)
 
     for idx, page_items in enumerate(pages):
@@ -1919,7 +1936,7 @@ def build(skip_note_refresh=False):
             canonical = f"{SITE_ORIGIN}/gallery/page-{page_num}.html"
 
         out_path.write_text(
-            inject_footer(gallery_index_html(cards, prev_link=prev_link, next_link=next_link, canonical=canonical, all_items=items)),
+            inject_footer(gallery_index_html(cards, prev_link=prev_link, next_link=next_link, canonical=canonical, all_items=gallery_items)),
             encoding="utf-8"
         )
 
