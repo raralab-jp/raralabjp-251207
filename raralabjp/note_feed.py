@@ -276,16 +276,32 @@ def refresh(root, offline=False, fetcher=fetch, before_promote=None):
             lock.rmdir()
 
 
-def render(data):
+def render(data, root=None):
     link = '<a href="https://note.com/awaifacets">noteの記事一覧を見る</a>'
     if not data:
         return '<section class="top-section top-note"><h2 class="section-doubleline">Journal</h2><p class="note-more">'+link+'</p></section>'
+    base = (Path(root) if root is not None else Path(__file__).resolve().parent) / 'assets/note'
     cards = []
     for r in data['articles']:
-        image = ('<img src="/assets/note/'+html.escape(r['image'],quote=True)+'" alt="" width="960" height="640" loading="lazy" decoding="async">') if r['image'] else '<span class="note-placeholder" aria-hidden="true">awai facets</span>'
-        cards.append('<article class="note-card"><a href="'+html.escape(url_ok(r['url']),quote=True)+'"><div class="note-thumb">'+image+'</div><h3>'+html.escape(r['title'])+'</h3><time datetime="'+html.escape(r['published'],quote=True)+'">'+html.escape(r['published'][:10])+'</time></a></article>')
+        rel = r['image']
+        frame = '<div class="note-thumb">'
+        image = '<span class="note-placeholder" aria-hidden="true">awai facets</span>'
+        if rel:
+            dimensions = ''
+            # The bounded snapshot stores immutable local WebPs; measure the actual file
+            # so the reserved layout matches not only today's covers but future harvests.
+            if re.fullmatch(r'images/[0-9a-f]{64}\.webp', rel):
+                try:
+                    with Image.open(base / rel) as cover:
+                        width, height = cover.size
+                    if width > 0 and height > 0:
+                        dimensions = f' width="{width}" height="{height}"'
+                        frame = f'<div class="note-thumb" style="aspect-ratio:{width}/{height}">'
+                except OSError:
+                    pass
+            image = '<img src="/assets/note/'+html.escape(rel,quote=True)+'" alt=""'+dimensions+' loading="lazy" decoding="async">'
+        cards.append('<article class="note-card"><a href="'+html.escape(url_ok(r['url']),quote=True)+'">'+frame+image+'</div><h3>'+html.escape(r['title'])+'</h3><time datetime="'+html.escape(r['published'],quote=True)+'">'+html.escape(r['published'][:10])+'</time></a></article>')
     return '<section class="top-section top-note"><h2 class="section-doubleline">Journal</h2><div class="note-cards">'+''.join(cards)+'</div><p class="note-more">'+link+'</p></section>'
-
 
 def transfer(source_root, target_root, expected_generation, use_candidate=False, candidate_generation=None):
     """Explicit note-only transfer. Existing published snapshot wins on refresh failure.
@@ -340,7 +356,7 @@ def transfer(source_root, target_root, expected_generation, use_candidate=False,
     return data,writes
 
 
-def insert_section(page, data):
+def insert_section(page, data, root=None):
     start, end = '<!-- note-feed:start -->','<!-- note-feed:end -->'
     if start in page or end in page:
         if page.count(start)!=1 or page.count(end)!=1:
@@ -354,4 +370,4 @@ def insert_section(page, data):
         b=page.index('</section>',a)+len('</section>')
         if page[a:b].count('<section')!=1 or 'https://note.com/awaifacets' not in page[a:b]:
             raise Invalid('Unexpected original note section')
-    return page[:a]+start+'\n'+render(data)+'\n'+end+page[b:]
+    return page[:a]+start+'\n'+render(data, root=root)+'\n'+end+page[b:]
