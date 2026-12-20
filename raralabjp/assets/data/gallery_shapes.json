@@ -178,5 +178,6 @@
     "cushion": true,
     "detail": "cushion",
     "shape": "quadrilateral"
-  }
+  },
+  "blue-spinel-0471ct-titan": {"shape": "round", "cushion": false}
 }
