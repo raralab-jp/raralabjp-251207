@@ -179,5 +179,6 @@
     "detail": "cushion",
     "shape": "quadrilateral"
   },
-  "blue-spinel-0471ct-titan": {"shape": "round", "cushion": false}
+  "blue-spinel-0471ct-titan": {"shape": "round", "cushion": false},
+  "montana-sapphire-0409ct-titan": {"shape": "round", "cushion": false}
 }
