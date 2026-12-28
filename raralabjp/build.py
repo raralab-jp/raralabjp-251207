@@ -1291,6 +1291,17 @@ def detail_html(it):
     process_thumbs = [p for p in thumbs_all if _thumb_id(p) in process_set]
     process_thumbs.sort(key=lambda p: order_index.get(_thumb_id(p), 10**9))
 
+    # Optional image-ID -> plain caption mapping. Only Making photos may use it.
+    process_captions = it.get("process_captions") or {}
+    if not isinstance(process_captions, dict):
+        raise ValueError(f"Invalid process_captions for {slug}: expected mapping")
+
+    def making_caption(path):
+        value = process_captions.get(_thumb_id(path))
+        return value if isinstance(value, str) and value.strip() else ""
+
+    has_process_captions = any(making_caption(p) for p in process_thumbs)
+
     thumbs = [p for p in thumbs_all if _thumb_id(p) not in process_set]
 
     hero_display = ""
@@ -1341,8 +1352,10 @@ def detail_html(it):
             f4k = thumb_to_4k(t)
             active = "active" if (t == hero_thumb) else ""
             img_class_attr = f' class="{active}"' if active else ""
+            caption = making_caption(t) if kind == "process" else ""
+            caption_attr = f' data-caption="{html.escape(caption, quote=True)}"' if caption else ""
             items.append(
-                f'<a class="thumb" href="#" data-full="{f4k}">'
+                f'<a class="thumb" href="#" data-full="{f4k}"{caption_attr}>'
                 f'<img src="{t}"{img_class_attr} alt="" loading="lazy" decoding="async"></a>'
             )
 
@@ -1430,6 +1443,16 @@ def detail_html(it):
         og_image=og_image
     )
 
+    caption_html = ""
+    lightbox_script = "/assets/js/lightbox.js"
+    if has_process_captions:
+        script_version = sha256((ROOT / "assets" / "js" / "lightbox.js").read_bytes()).hexdigest()[:16]
+        lightbox_script += f"?v={script_version}"
+        caption_css = ROOT / "assets" / "css" / "lightbox-caption.css"
+        caption_version = sha256(caption_css.read_bytes()).hexdigest()[:16]
+        head_html = head_html.replace("</head>", f'  <link rel="stylesheet" href="/assets/css/lightbox-caption.css?v={caption_version}">\n</head>')
+        caption_html = '    <p class="lb-caption" data-lb-caption aria-live="polite" hidden></p>\n'
+
     return f'''<!doctype html>
 <html lang="ja">
 {head_html}
@@ -1454,11 +1477,11 @@ def detail_html(it):
     <button type="button" class="lb-close" data-lb-close>×</button>
     <button type="button" class="lb-prev" data-lb-prev>‹</button>
     <img class="lb-img" data-lb-img src="" alt="">
-    <button type="button" class="lb-next" data-lb-next>›</button>
+{caption_html}    <button type="button" class="lb-next" data-lb-next>›</button>
   </div>
 </div>
 
-<script src="/assets/js/lightbox.js"></script>
+<script src="{lightbox_script}"></script>
 </body>
 </html>
 '''

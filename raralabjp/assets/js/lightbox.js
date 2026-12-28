@@ -9,6 +9,17 @@ document.addEventListener('DOMContentLoaded', function () {
   var closeEls = overlay.querySelectorAll('[data-lb-close]');
   var prevBtn  = overlay.querySelector('[data-lb-prev]');
   var nextBtn  = overlay.querySelector('[data-lb-next]');
+  var captionEl = overlay.querySelector('[data-lb-caption]');
+  var frame = captionEl ? captionEl.parentElement : null;
+
+  function setCaption(text) {
+    if (!captionEl || !frame) return;
+    // キャプションをHTMLとして解釈しない。毎回消去・非表示も明示する。
+    var hasCaption = typeof text === 'string' && text.trim() !== '';
+    captionEl.textContent = hasCaption ? text : '';
+    captionEl.hidden = !hasCaption;
+    frame.classList.toggle('lb-has-caption', hasCaption);
+  }
 
   var thumbLinks = Array.prototype.slice.call(detail.querySelectorAll('.thumbs a[data-full]'));
   var heroLink   = detail.querySelector('.hero a[data-full], a.hero-link[data-full]');
@@ -23,12 +34,14 @@ document.addEventListener('DOMContentLoaded', function () {
     current = index;
     var src = images[current];
     imgEl.setAttribute('src', src);
+    setCaption(thumbLinks[current].getAttribute('data-caption'));
     overlay.removeAttribute('hidden');
     document.documentElement.classList.add('lb-open');
   }
 
   function close() {
     overlay.setAttribute('hidden', 'hidden');
+    setCaption('');
     document.documentElement.classList.remove('lb-open');
   }
 
