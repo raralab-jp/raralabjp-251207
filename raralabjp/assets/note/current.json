@@ -1,6 +1,14 @@
 {
   "articles": [
     {
+      "id": "ne2ff9f754ace",
+      "image": "images/ccfb8e2f0c2cc1edc5c4eb4d289720c5ddf44743f76885a9b2ca0fabd8e4c43c.webp",
+      "image_sha256": "ccfb8e2f0c2cc1edc5c4eb4d289720c5ddf44743f76885a9b2ca0fabd8e4c43c",
+      "published": "2026-12-28T16:49:24+09:00",
+      "title": "三角形のチェッカーボードにしたオレゴン・サンストーン",
+      "url": "https://note.com/awaifacets/n/ne2ff9f754ace"
+    },
+    {
       "id": "n83ad4c9d4d6b",
       "image": "images/609efc53f88be84929b3acd6227108690ae294dc1acf2123aaa6b1d5a73f6dd8.webp",
       "image_sha256": "609efc53f88be84929b3acd6227108690ae294dc1acf2123aaa6b1d5a73f6dd8",
@@ -15,16 +23,8 @@
       "published": "2026-11-22T21:27:44+09:00",
       "title": "リングに石を載せてみたら、カットの見え方について考えることになった",
       "url": "https://note.com/awaifacets/n/n77d3a9f71add"
-    },
-    {
-      "id": "n829f07dca083",
-      "image": "images/934a3d76d167012c0a86e7ae3e1b656d0f7ca6feff3181b9e530967f2a091910.webp",
-      "image_sha256": "934a3d76d167012c0a86e7ae3e1b656d0f7ca6feff3181b9e530967f2a091910",
-      "published": "2026-11-02T20:35:44+09:00",
-      "title": "非加熱検査を頼んだのに、「通常－加熱」？",
-      "url": "https://note.com/awaifacets/n/n829f07dca083"
     }
   ],
-  "generation": "59452a3e86606190880298b511114dd7f805cb2ec026483a1f2961a4ef6f159e",
+  "generation": "2b48b902a008f7d5a075b80493e1789bc6d6a857c060790e9bbc25525c67758e",
   "schema": 1
 }

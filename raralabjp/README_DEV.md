@@ -177,3 +177,14 @@ git push
 	•	困ったらこの README を ChatGPT に貼れば復帰可能
 
 ⸻
+
+## Journal専用更新（2026-12-30、AF-261230-J7N4）
+通常入口の note制作ワークフローV1.1 §10・§11.1を先に確認。note新規記事の一般公開とJournal反映の承認範囲を確定した後は、商品出品や次の全体更新を待たない。予約は実際の公開後、下書き・既存記事の編集は新着扱いしない。
+最新の本番 site-v2 コミット基準の隔離コピーで実行（既存の作業中checkoutを直接変更しない）。Python 3 + Pillow。実公開URLを指定：
+```sh
+cd /path/to/isolated/repo/raralabjp
+python3 -B tools_update_journal.py --root . --expected-url https://note.com/awaifacets/n/ARTICLE_ID
+python3 -B -m unittest test_update_journal -v
+```
+prepared はローカル候補のみ。already-listed は無変更で検品へ。retry（終了3）は既存Journalを保持し、未反映・RSS取得失敗・古いフィードとして記事メモに担当・再確認時刻を記録。blocked（終了2）は本番基点・不変画像・HTML/JSONの整合を再照合して再開。URL推測、古い記事の繰り上げ、画像の削除、全体ビルド、Git操作、公開はツールが行わない。
+差分許容は assets/note/current.json、site/assets/note/current.json、必要な新WebP両側、site/index.html の担当区間だけ。通常生成でも build.py の note-feed:start/end と画像正寸を保持。別担当がPC/スマホ幅、新着3件・日付/画像/リンク・対象外不変・再実行無変更を検品後、公開承認済み範囲だけ通常のGitHub→Cloudflare経路で送信し本番を確認する。RSS専用候補が公開できたら同じ正常スナップショットをMacの生成元・ミラーへ狭く同期し、他の未公開差分を保持。正本のnote手順が具体的な承認・再確認・完了条件を定める。

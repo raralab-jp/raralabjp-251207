@@ -1160,7 +1160,7 @@ def top_index_html(new_cards: str, top_news_cards_html: str) -> str:
     hero_html      = read_top_hero()
     intro_html     = read_intro()
     sections_html  = read_file(ROOT / "assets" / "partials" / "top_sections.html")
-    more_html      = render_note(load_note(ROOT))
+    more_html      = "<!-- note-feed:start -->\n" + render_note(load_note(ROOT), root=ROOT) + "\n<!-- note-feed:end -->"
     cta_html       = read_cta()
 
     gallery_block = f'''
