@@ -478,7 +478,7 @@ row = {
     "origin_en": origin_en,
     "treatment": treatment_norm,
     "clarity_note_en": clarity,
-    "title_jp": args.title_jp,
+    "title_jp": re.sub(r"(?<=\d)[ \t\u00a0\u3000]+(?=ct\b)", "", args.title_jp),
     "date": args.date,
     "tags": "",
     "image_order": image_order,

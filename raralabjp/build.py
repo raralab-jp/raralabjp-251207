@@ -68,6 +68,10 @@ def _s(v) -> str:
         return ""
     return str(v).strip()
 
+def gallery_weight_label(value: str) -> str:
+    """Gallery display only: keep the weight digits and join the ct unit."""
+    return re.sub(r"(?<=\d)[ \t\u00a0\u3000]+(?=ct\b)", "", value)
+
 def build_gallery_description(it: dict, sale_status: str = "unknown") -> str:
     stone  = _s(it.get("stone"))
     carat  = _s(it.get("carat"))
@@ -973,7 +977,7 @@ def render_gallery_card(it):
     """ギャラリー／トップ用の一覧カード（画像＋日本語タイトル1本）"""
     slug = it["slug"]
 
-    title_jp = (it.get("title_jp") or "").strip()
+    title_jp = gallery_weight_label((it.get("title_jp") or "").strip())
     if not title_jp:
         stone  = (it.get("stone") or "").strip()
         carat  = (it.get("carat") or "").strip()
@@ -1377,7 +1381,7 @@ def detail_html(it):
     top_cta_html = ""
 
     if SHOW_SPECS:
-        title_jp  = (it.get("title_jp") or "").strip()
+        title_jp  = gallery_weight_label((it.get("title_jp") or "").strip())
         stone_en  = (it.get("stone") or "").strip()
         carat     = it.get("carat", "")
         design_en = (it.get("design_name") or "").strip()
